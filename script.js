@@ -1,3 +1,83 @@
+// ===================== ADMIN AUTH SYSTEM =====================
+const ADMIN_PASSWORD = 'padli2025';
+const ADMIN_SESSION_KEY = 'padli_admin_session';
+
+function isAdminLoggedIn() {
+  return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+}
+
+function showAdminLoginModal(onSuccess) {
+  // Buat modal login jika belum ada
+  let existing = document.getElementById('admin-login-modal');
+  if (existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'admin-login-modal';
+  modal.style.cssText = `
+    position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99999;
+    display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);
+  `;
+  modal.innerHTML = `
+    <div style="background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid rgba(239,68,68,0.3);
+      border-radius:20px;padding:36px 32px;min-width:320px;max-width:400px;width:90%;
+      box-shadow:0 0 40px rgba(239,68,68,0.15);text-align:center;">
+      <div style="width:56px;height:56px;background:linear-gradient(135deg,#ef4444,#3b82f6);
+        border-radius:14px;display:flex;align-items:center;justify-content:center;
+        margin:0 auto 16px;font-size:24px;">🔐</div>
+      <h3 style="color:#fff;font-size:20px;font-weight:700;margin-bottom:6px;">Admin Access</h3>
+      <p style="color:rgba(255,255,255,0.5);font-size:13px;margin-bottom:24px;">Masukkan password untuk mengelola konten</p>
+      <input id="admin-pass-input" type="password" placeholder="Password admin..."
+        style="width:100%;padding:12px 16px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);
+        border-radius:10px;color:#fff;font-size:15px;outline:none;box-sizing:border-box;margin-bottom:10px;"
+      />
+      <div id="admin-pass-error" style="color:#ef4444;font-size:12px;margin-bottom:10px;display:none;">
+        ❌ Password salah, coba lagi!
+      </div>
+      <button id="admin-pass-submit" style="width:100%;padding:12px;background:linear-gradient(135deg,#ef4444,#3b82f6);
+        border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:10px;">
+        Masuk
+      </button>
+      <button id="admin-pass-cancel" style="width:100%;padding:10px;background:transparent;
+        border:1px solid rgba(255,255,255,0.15);border-radius:10px;color:rgba(255,255,255,0.5);
+        font-size:14px;cursor:pointer;">
+        Batal
+      </button>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const input = document.getElementById('admin-pass-input');
+  const submitBtn = document.getElementById('admin-pass-submit');
+  const cancelBtn = document.getElementById('admin-pass-cancel');
+  const errorMsg  = document.getElementById('admin-pass-error');
+
+  input.focus();
+
+  function tryLogin() {
+    if (input.value === ADMIN_PASSWORD) {
+      sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+      modal.remove();
+      if (onSuccess) onSuccess();
+    } else {
+      errorMsg.style.display = 'block';
+      input.value = '';
+      input.style.borderColor = '#ef4444';
+      setTimeout(() => { input.style.borderColor = 'rgba(255,255,255,0.15)'; }, 1500);
+    }
+  }
+
+  submitBtn.addEventListener('click', tryLogin);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryLogin(); });
+  cancelBtn.addEventListener('click', () => modal.remove());
+}
+
+function requireAdmin(onSuccess) {
+  if (isAdminLoggedIn()) {
+    onSuccess();
+  } else {
+    showAdminLoginModal(onSuccess);
+  }
+}
 // ===================== TYPEWRITER PROFESI =====================
 const professions = ['UI/UX Designer', 'Video Editor', 'Graphic Designer'];
 let profIndex = 0;
@@ -673,7 +753,7 @@ function initPortfolioAdmin() {
   const closeProject   = document.getElementById('modal-close-project');
   const saveProjectBtn = document.getElementById('save-project-btn');
 
-  if (addProjectBtn) addProjectBtn.addEventListener('click', () => { modalProject.classList.add('open'); playClickSound(); });
+  if (addProjectBtn) addProjectBtn.addEventListener('click', () => { requireAdmin(() => { modalProject.classList.add('open'); playClickSound(); }); });
   if (closeProject)  closeProject.addEventListener('click',  () => { modalProject.classList.remove('open'); });
   if (modalProject)  modalProject.addEventListener('click',  (e) => { if (e.target === modalProject) modalProject.classList.remove('open'); });
 
@@ -700,7 +780,7 @@ function initPortfolioAdmin() {
   const closeCert   = document.getElementById('modal-close-cert');
   const saveCertBtn = document.getElementById('save-cert-btn');
 
-  if (addCertBtn) addCertBtn.addEventListener('click', () => { modalCert.classList.add('open'); playClickSound(); });
+  if (addCertBtn) addCertBtn.addEventListener('click', () => { requireAdmin(() => { modalCert.classList.add('open'); playClickSound(); }); });
   if (closeCert)  closeCert.addEventListener('click',  () => { modalCert.classList.remove('open'); });
   if (modalCert)  modalCert.addEventListener('click',  (e) => { if (e.target === modalCert) modalCert.classList.remove('open'); });
 
@@ -1530,8 +1610,7 @@ function initProjectDetailModal() {
 
   // Buka form tambah project
   document.getElementById('pd-add-btn').addEventListener('click', () => {
-    document.getElementById('pd-add-modal').classList.add('open');
-    playClickSound();
+    requireAdmin(() => { document.getElementById('pd-add-modal').classList.add('open'); playClickSound(); });
   });
 
   // Tutup form tambah
@@ -1723,10 +1802,12 @@ function initExperienceModal() {
   if (!card || !modal) return;
 
   card.addEventListener('click', () => {
-    renderExpList();
-    modal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    playClickSound();
+    requireAdmin(() => {
+      renderExpList();
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      playClickSound();
+    });
   });
 
   closeBtn.addEventListener('click', () => {
