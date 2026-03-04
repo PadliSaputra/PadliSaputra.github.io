@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio - Frontend Developer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <!-- Audio -->
+  <audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg"/>
+  </audio>
+  <audio id="welcome-audio">
+    <source src="welcome.mp3" type="audio/mpeg"/>
+  </audio>
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div id="cursor-outer"></div>
+  <div id="cursor-dot"></div>
+  <div id="cursor-trail-wrap"></div>
+
+  <!-- Canvas Geometris Background -->
+  <canvas id="geo-canvas"></canvas>
+
+  <!-- ===================== SPLASH SCREEN ===================== -->
+  <div id="splash-screen">
+    <!-- Partikel background -->
+    <div class="splash-particles" id="splash-particles"></div>
+
+    <div class="splash-icons">
+      <div class="splash-icon si1">
+        <i class="fas fa-object-group"></i>
+        <div class="icon-ring"></div>
+        <span class="icon-label">UI/UX Design</span>
+      </div>
+      <div class="splash-icon si2">
+        <i class="fas fa-film"></i>
+        <div class="icon-ring"></div>
+        <span class="icon-label">Video Editor</span>
+      </div>
+      <div class="splash-icon si3">
+        <i class="fas fa-palette"></i>
+        <div class="icon-ring"></div>
+        <span class="icon-label">Desain Grafis</span>
+      </div>
+    </div>
+
+    <h1 class="splash-title glitch" data-text="Welcome To My">Welcome To My</h1>
+    <h1 class="splash-title-sub glitch2" data-text="Portfolio Website">Portfolio Website</h1>
+
+    <p class="splash-url"><i class="fas fa-globe"></i> www.yourportfolio.com</p>
+    <p class="splash-hint">Klik atau scroll untuk masuk ↓</p>
+  </div>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <div id="main-content" class="hidden">
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+      <div class="nav-logo" id="nav-logo">Padli Saputra</div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+      <!-- Tombol Musik -->
+      <div class="music-btn" id="music-btn" title="Play/Pause Musik">
+        <div class="music-bars">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <i class="fas fa-pause music-icon" id="music-icon"></i>
+      </div>
+    </nav>
+
+    <!-- ===================== HOME SECTION ===================== -->
+    <section id="home">
+      <div class="home-content">
+        <div class="badge"><i class="fas fa-star"></i> Ready to Create</div>
+        <h1><span id="typed-profession" class="typed-text"></span><span class="cursor-type">|</span></h1>
+        <p class="typewriter-wrap">Network, Multimedia, &amp; Engineering Student</p>
+        <p class="home-desc">Menciptakan karya visual yang memukau melalui desain UI/UX yang intuitif, video editing yang sinematik, dan desain grafis yang bercerita. Saya berkomitmen menghadirkan solusi kreatif dan estetis di setiap proyek.</p>
+        <div class="tech-tags">
+          <span class="skill-tag" data-skill="Figma"><i class="fas fa-pen-nib"></i> Figma</span>
+          <span class="skill-tag" data-skill="Canva"><i class="fas fa-paint-brush"></i> Canva</span>
+          <span class="skill-tag" data-skill="Photoshop"><i class="fas fa-image"></i> Photoshop</span>
+          <span class="skill-tag" data-skill="CapCut"><i class="fas fa-video"></i> CapCut</span>
+          <span class="skill-tag" data-skill="Filmora"><i class="fas fa-film"></i> Filmora</span>
+        </div>
+        <div class="home-buttons">
+          <a href="#portfolio" class="btn-primary"><i class="fas fa-external-link-alt"></i> Projects</a>
+          <a href="#contact" class="btn-outline"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+        <div class="social-icons">
+          <a href="https://github.com/PadliSaputra" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/padli-saputra-60b303356" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.instagram.com/padlisaputraa?igsh=MWtjaDRjNWhyZGI0Yg==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- FOTO PROFIL KANAN -->
+      <div class="home-illustration">
+        <div class="photo-frame" id="photo-frame">
+          <!-- Orbit particles -->
+          <div class="orbit-ring or1">
+            <div class="orb-particle op-red"></div>
+          </div>
+          <div class="orbit-ring or2">
+            <div class="orb-particle op-blue"></div>
+          </div>
+          <div class="orbit-ring or3">
+            <div class="orb-particle op-purple"></div>
+          </div>
+          <!-- Ring dekoratif -->
+          <div class="photo-ring ring-outer"></div>
+          <div class="photo-ring ring-mid"></div>
+          <div class="photo-ring ring-inner"></div>
+          <!-- Glow blob -->
+          <div class="photo-glow-red"></div>
+          <div class="photo-glow-blue"></div>
+          <!-- Foto dengan hover overlay -->
+          <div class="photo-container" id="photo-container">
+            <img src="me.jpg" alt="Padli Saputra" class="profile-photo"/>
+            <!-- Hover overlay -->
+            <div class="photo-hover-overlay">
+              <div class="hover-content">
+                <div class="hover-avatar-glow"></div>
+                <p class="hover-name">Padli Saputra</p>
+                <p class="hover-title">Creative Designer</p>
+                <div class="hover-skills">
+                  <span><i class="fas fa-pen-nib"></i></span>
+                  <span><i class="fas fa-film"></i></span>
+                  <span><i class="fas fa-palette"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Floating badges -->
+          <div class="float-badge fb1"><i class="fas fa-pen-nib"></i> UI/UX</div>
+          <div class="float-badge fb2"><i class="fas fa-film"></i> Editor</div>
+          <div class="float-badge fb3"><i class="fas fa-palette"></i> Design</div>
+          <!-- Sparkle dots -->
+          <div class="spark sp1"></div>
+          <div class="spark sp2"></div>
+          <div class="spark sp3"></div>
+          <div class="spark sp4"></div>
+          <!-- Mouse trail container -->
+          <div class="trail-container" id="trail-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT SECTION ===================== -->
+    <section id="about">
+      <div class="section-header">
+        <h2 class="section-title about-title"><span class="about-title-grad">About</span> <span class="about-title-me">Me</span></h2>
+        <p class="section-sub">✦ Transforming ideas into digital experiences ✦</p>
+      </div>
+
+      <div class="about-content">
+        <div class="about-text">
+          <h3>
+            <span class="hello-text">Hello, I'm</span><br>
+            <span class="name-padli">
+              <span class="name-char">P</span><span class="name-char">a</span><span class="name-char">d</span><span class="name-char">l</span><span class="name-char">i</span>&nbsp;<span class="name-char">S</span><span class="name-char">a</span><span class="name-char">p</span><span class="name-char">u</span><span class="name-char">t</span><span class="name-char">r</span><span class="name-char">a</span>
+            </span>
+          </h3>
+          <p>Mahasiswa <strong>Universitas Andalas</strong> jurusan <strong>Teknik Komputer</strong> yang bersemangat dan kreatif. Memiliki keahlian di bidang <strong>Jaringan Komputer</strong>, <strong>UI/UX Design</strong>, <strong>Video Editing</strong>, dan <strong>Desain Grafis</strong>. Saya berfokus pada menciptakan karya visual yang memukau, estetis, dan berdampak — menggabungkan kemampuan teknis dan seni untuk menghadirkan solusi digital terbaik di setiap proyek.</p>
+          <div class="about-buttons">
+            <a href="cv.pdf" download class="btn-primary" id="cv-btn"><i class="fas fa-download"></i> Download CV</a>
+            <a href="#portfolio" class="btn-outline"><i class="fas fa-palette"></i> View Projects</a>
+          </div>
+        </div>
+        <div class="about-image-wrap">
+          <div class="about-photo-frame">
+            <!-- Glow rings -->
+            <div class="about-ring ar1"></div>
+            <div class="about-ring ar2"></div>
+            <div class="about-ring ar3"></div>
+            <!-- Glow blobs -->
+            <div class="about-glow-red"></div>
+            <div class="about-glow-blue"></div>
+            <!-- Foto bulat -->
+            <div class="about-photo-circle">
+              <img src="about-photo.png" alt="Padli Saputra" class="about-photo-img"/>
+              <div class="about-photo-shine"></div>
+            </div>
+            <!-- Sparkles -->
+            <div class="about-spark as1"></div>
+            <div class="about-spark as2"></div>
+            <div class="about-spark as3"></div>
+            <div class="about-spark as4"></div>
+            <div class="about-spark as5"></div>
+            <!-- Badge mengambang -->
+            <div class="about-float-badge afb1"><i class="fas fa-object-group"></i> UI/UX</div>
+            <div class="about-float-badge afb2"><i class="fas fa-film"></i> Video</div>
+            <div class="about-float-badge afb3"><i class="fas fa-palette"></i> Grafis</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats dengan auto-update -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+          <span class="stat-num" id="stat-projects" data-target="0">0</span>
+          <p class="stat-label">TOTAL PROJECTS</p>
+          <small>Creative works crafted</small>
+          <span class="stat-arrow">↗</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-certificate"></i></div>
+          <span class="stat-num" id="stat-certs" data-target="0">0</span>
+          <p class="stat-label">CERTIFICATES</p>
+          <small>Professional skills validated</small>
+          <span class="stat-arrow">↗</span>
+        </div>
+        <div class="stat-card" id="stat-years-card">
+          <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+          <span class="stat-num" id="stat-years" data-target="0">0</span>
+          <p class="stat-label">YEARS OF EXPERIENCE</p>
+          <small id="stat-years-sub">Growing every year</small>
+          <span class="stat-arrow">↗</span>
+        </div>
+      </div>
+
+
+    </section>
+
+        <!-- ===================== PORTFOLIO SECTION ===================== -->
+    <section id="portfolio">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="port-word-1">
+            <span class="port-char">P</span><span class="port-char">o</span><span class="port-char">r</span><span class="port-char">t</span><span class="port-char">f</span><span class="port-char">o</span><span class="port-char">l</span><span class="port-char">i</span><span class="port-char">o</span>
+          </span>
+          &nbsp;
+          <span class="port-word-2">
+            <span class="port-char2">S</span><span class="port-char2">h</span><span class="port-char2">o</span><span class="port-char2">w</span><span class="port-char2">c</span><span class="port-char2">a</span><span class="port-char2">s</span><span class="port-char2">e</span>
+          </span>
+        </h2>
+        <p class="section-sub">Karya terbaik dari setiap tools kreatif yang saya kuasai — desain, editing, dan visual storytelling.</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="portfolio-tabs">
+        <button class="tab-btn active" data-tab="projects"><i class="fas fa-palette"></i> Projects</button>
+        <button class="tab-btn" data-tab="certificates"><i class="fas fa-certificate"></i> Certificates</button>
+        <button class="tab-btn" data-tab="techstack"><i class="fas fa-layer-group"></i> Tech Stack</button>
+      </div>
+
+      <!-- Projects Tab -->
+      <div class="tab-content active" id="tab-projects">
+        <div class="projects-grid" id="projects-grid">
+
+          <div class="project-card" data-category="uiux" style="cursor:pointer;">
+            <div class="project-img port-bg1">
+              <i class="fas fa-pen-nib"></i>
+              <div class="project-overlay"><span>UI/UX Design</span></div>
+            </div>
+            <div class="project-info">
+              <div class="project-tag">Figma</div>
+              <h4>UI/UX Design Project</h4>
+              <p>Merancang antarmuka yang intuitif dan estetis menggunakan Figma — wireframing, prototyping, dan design system yang konsisten untuk pengalaman pengguna terbaik.</p>
+              <div class="project-links">
+                <a href="#" onclick="return false;"><i class="fas fa-folder-open"></i> Lihat Project</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card" data-category="graphic" style="cursor:pointer;">
+            <div class="project-img port-bg2">
+              <i class="fas fa-paint-brush"></i>
+              <div class="project-overlay"><span>Graphic Design</span></div>
+            </div>
+            <div class="project-info">
+              <div class="project-tag">Canva</div>
+              <h4>Creative Graphic Design</h4>
+              <p>Membuat konten visual kreatif seperti poster, banner, dan infografis yang menarik perhatian menggunakan Canva dengan sentuhan desain modern dan elegan.</p>
+              <div class="project-links">
+                <a href="#" onclick="return false;"><i class="fas fa-folder-open"></i> Lihat Project</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card" data-category="photo" style="cursor:pointer;">
+            <div class="project-img port-bg3">
+              <i class="fas fa-image"></i>
+              <div class="project-overlay"><span>Photo Editing</span></div>
+            </div>
+            <div class="project-info">
+              <div class="project-tag">Photoshop</div>
+              <h4>Photo Manipulation & Editing</h4>
+              <p>Mengedit dan memanipulasi foto secara profesional menggunakan Adobe Photoshop — retouching, compositing, dan efek visual memukau untuk berbagai kebutuhan kreatif.</p>
+              <div class="project-links">
+                <a href="#" onclick="return false;"><i class="fas fa-folder-open"></i> Lihat Project</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card" data-category="capcut" style="cursor:pointer;">
+            <div class="project-img port-bg4">
+              <i class="fas fa-video"></i>
+              <div class="project-overlay"><span>Video Editing</span></div>
+            </div>
+            <div class="project-info">
+              <div class="project-tag">CapCut</div>
+              <h4>Short Video Production</h4>
+              <p>Memproduksi konten video pendek yang engaging untuk media sosial — transisi dinamis, efek visual, teks animasi, dan color grading menggunakan CapCut.</p>
+              <div class="project-links">
+                <a href="#" onclick="return false;"><i class="fas fa-folder-open"></i> Lihat Project</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card" data-category="filmora" style="cursor:pointer;">
+            <div class="project-img port-bg5">
+              <i class="fas fa-film"></i>
+              <div class="project-overlay"><span>Film Editing</span></div>
+            </div>
+            <div class="project-info">
+              <div class="project-tag">Filmora</div>
+              <h4>Cinematic Video Editing</h4>
+              <p>Mengedit video sinematik berkualitas tinggi menggunakan Filmora — penyuntingan footage, musik, efek sinematik, hingga rendering video final yang memukau.</p>
+              <div class="project-links">
+                <a href="#" onclick="return false;"><i class="fas fa-folder-open"></i> Lihat Project</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card" data-category="lightroom" style="cursor:pointer;">
+            <div class="project-img port-bg6">
+              <i class="fas fa-sun"></i>
+              <div class="project-overlay"><span>Photo Grading</span></div>
+            </div>
+            <div class="project-info">
+              <div class="project-tag">Lightroom</div>
+              <h4>Photo Color Grading</h4>
+              <p>Color grading dan editing foto profesional menggunakan Adobe Lightroom — tone mapping, presets custom, koreksi warna, dan peningkatan kualitas foto secara menyeluruh.</p>
+              <div class="project-links">
+                <a href="#" onclick="return false;"><i class="fas fa-folder-open"></i> Lihat Project</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="add-project-btn" id="add-project-btn">
+          <i class="fas fa-plus-circle"></i> Tambah Project Baru
+        </div>
+      </div>
+
+      <!-- Certificates Tab -->
+      <div class="tab-content" id="tab-certificates">
+        <div class="certs-grid" id="certs-grid"></div>
+        <div class="add-project-btn" id="add-cert-btn">
+          <i class="fas fa-plus-circle"></i> Tambah Sertifikat
+        </div>
+      </div>
+
+      <!-- Tech Stack Tab -->
+      <div class="tab-content" id="tab-techstack">
+        <div class="tech-box-grid tech-box-grid-5">
+          <div class="tech-box"><div class="tech-box-icon html-icon"><i class="fab fa-html5"></i></div><p>HTML</p></div>
+          <div class="tech-box"><div class="tech-box-icon css-icon"><i class="fab fa-css3-alt"></i></div><p>CSS</p></div>
+          <div class="tech-box"><div class="tech-box-icon js-icon"><i class="fab fa-js"></i></div><p>JavaScript</p></div>
+          <div class="tech-box flutter-box"><div class="tech-box-icon flutter-icon"><img src="flutter-icon.png" alt="Flutter" style="width:52px;height:52px;object-fit:contain;border-radius:10px"/></div><p>Flutter</p></div>
+          <div class="tech-box cpp-box"><div class="tech-box-icon cpp-icon"></div><p>C++</p></div>
+        </div>
+      </div>
+
+            <!-- Modal Tambah Project -->
+      <div class="modal-overlay" id="modal-project">
+        <div class="modal-box">
+          <div class="modal-header">
+            <h4><i class="fas fa-plus-circle"></i> Tambah Project Baru</h4>
+            <button class="modal-close" id="modal-close-project"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group"><i class="fas fa-heading"></i><input type="text" id="new-project-title" placeholder="Nama Project"/></div>
+            <div class="form-group"><i class="fas fa-tag"></i><input type="text" id="new-project-tag" placeholder="Tool (contoh: Figma)"/></div>
+            <div class="form-group textarea-group"><i class="fas fa-align-left"></i><textarea id="new-project-desc" placeholder="Deskripsi project..." rows="3"></textarea></div>
+            <div class="form-group"><i class="fas fa-link"></i><input type="text" id="new-project-link" placeholder="Link Demo (opsional)"/></div>
+            <button class="admin-save" id="save-project-btn"><i class="fas fa-save"></i> Simpan Project</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Tambah Sertifikat -->
+      <div class="modal-overlay" id="modal-cert">
+        <div class="modal-box">
+          <div class="modal-header">
+            <h4><i class="fas fa-certificate"></i> Tambah Sertifikat</h4>
+            <button class="modal-close" id="modal-close-cert"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group"><i class="fas fa-heading"></i><input type="text" id="new-cert-name" placeholder="Nama Sertifikat"/></div>
+            <div class="form-group"><i class="fas fa-building"></i><input type="text" id="new-cert-issuer" placeholder="Penerbit (contoh: Dicoding)"/></div>
+            <div class="form-group"><i class="fas fa-calendar"></i><input type="date" id="new-cert-date" placeholder="Pilih tanggal" style="color-scheme: dark;"/></div>
+            <button class="admin-save" id="save-cert-btn"><i class="fas fa-save"></i> Simpan Sertifikat</button>
+            <div class="cert-upload-area" id="cert-upload-area"><i class="fas fa-cloud-upload-alt"></i><p>Klik untuk upload sertifikat</p><small>Semua format file didukung</small><input type="file" id="cert-img-input" accept="*/*" style="display:none"/></div>
+            <div id="cert-img-preview" style="display:none"><img id="cert-preview-img" style="width:100%;border-radius:8px;margin-top:8px"/><button class="cert-remove-img" id="cert-remove-img"><i class="fas fa-times"></i> Hapus</button></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================== CONTACT SECTION ===================== -->
+    <section id="contact">
+      <div id="contact-particles"></div>
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="contact-word-red"><span class="ct-char">C</span><span class="ct-char">o</span><span class="ct-char">n</span><span class="ct-char">t</span><span class="ct-char">a</span><span class="ct-char">c</span><span class="ct-char">t</span></span>&nbsp;<span class="contact-word-blue"><span class="ct-char2">M</span><span class="ct-char2">e</span></span>
+        </h2>
+        <p class="section-sub">Jangan ragu untuk menghubungi saya &mdash; mari berkolaborasi!</p>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-info-box">
+          <h3 class="contact-info-title">Get In <span class="ct-red">Touch</span></h3>
+          <p class="contact-info-desc">Saya terbuka untuk kolaborasi, pertanyaan, atau sekadar menyapa. Hubungi saya melalui kontak di bawah ini!</p>
+          <div class="contact-cards">
+            <div class="contact-card">
+              <div class="ct-card-icon ct-red-icon"><i class="fas fa-envelope"></i></div>
+              <div class="ct-card-body"><p class="ct-card-label">Email</p><p class="ct-card-val"><a href="/cdn-cgi/l/email-protection#413120252d28737070747101262c20282d6f222e2c" style="color:inherit;text-decoration:none;"><span class="__cf_email__" data-cfemail="1969787d75702b28282c29597e74787075377a7674">[email&#160;protected]</span></a></p></div>
+            </div>
+            <div class="contact-card">
+              <div class="ct-card-icon ct-blue-icon"><i class="fas fa-phone"></i></div>
+              <div class="ct-card-body"><p class="ct-card-label">WhatsApp</p><p class="ct-card-val" id="wa-number">Segera hadir</p></div>
+            </div>
+            <div class="contact-card">
+              <div class="ct-card-icon ct-purple-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="ct-card-body"><p class="ct-card-label">Lokasi</p><p class="ct-card-val">Sumatera Barat, Indonesia</p></div>
+            </div>
+
+          </div>
+          <p class="ct-social-title">Temukan saya di:</p>
+          <div class="ct-social-row">
+            <a href="https://github.com/PadliSaputra" class="ct-social-btn ct-github" target="_blank"><i class="fab fa-github"></i><span>GitHub</span></a>
+            <a href="https://www.linkedin.com/in/padli-saputra-60b303356" class="ct-social-btn ct-linkedin" target="_blank"><i class="fab fa-linkedin"></i><span>LinkedIn</span></a>
+            <a href="https://www.instagram.com/padlisaputraa?igsh=MWtjaDRjNWhyZGI0Yg==" class="ct-social-btn ct-instagram" target="_blank"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+            <a href="/cdn-cgi/l/email-protection#98e8f9fcf4f1aaa9a9ada8d8fff5f9f1f4b6fbf7f5" class="ct-social-btn ct-email-btn" target="_blank"><i class="fas fa-envelope"></i><span>Email</span></a>
+          </div>
+          <div class="ct-available"><span class="ct-avail-dot"></span>Available for work &amp; collaboration</div>
+        </div>
+        <div class="contact-form-right">
+          <div class="ct-form-card">
+            <div class="ct-form-header">
+              <h3>Kirim <span class="ct-red">Pesan</span></h3>
+              <p>Isi form di bawah, saya akan membalas secepatnya!</p>
+            </div>
+            <div class="ct-form-body">
+              <div class="ct-input-group">
+                <div class="ct-input-icon"><i class="fas fa-user"></i></div>
+                <input type="text" placeholder="Your Name" class="ct-input" id="ct-name"/>
+              </div>
+              <div class="ct-input-group">
+                <div class="ct-input-icon"><i class="fas fa-envelope"></i></div>
+                <input type="email" placeholder="Your Email" class="ct-input" id="ct-email"/>
+              </div>
+              <div class="ct-input-group ct-textarea-group">
+                <div class="ct-input-icon ct-ta-icon"><i class="fas fa-comment-dots"></i></div>
+                <textarea placeholder="Your Message..." class="ct-input ct-textarea" id="ct-message" rows="5"></textarea>
+              </div>
+              <button class="ct-send-btn" id="ct-send-btn">
+                <span class="ct-btn-content">
+                  <i class="fas fa-paper-plane"></i>
+                  <span>Send Message</span>
+                </span>
+                <div class="ct-btn-glow"></div>
+              </button>
+              <div class="ct-send-status" id="ct-send-status"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMMENTS SECTION ===================== -->
+    <section id="comments" class="comments-section">
+      <div id="comment-particles"></div>
+      <div class="comments-inner">
+
+        <!-- Judul -->
+        <div class="comments-header">
+          <div class="cmnt-badge"><i class="fas fa-comments"></i> Guest Book</div>
+          <h2 class="cmnt-title">
+            <span class="cmnt-name-wave" id="cmnt-wave-title">Komentar</span>
+          </h2>
+        </div>
+
+        <div class="comments-wrap">
+          <!-- List komentar -->
+          <div class="cmnt-list-box">
+            <div class="cmnt-list-header">
+              <i class="fas fa-fire"></i> Komentar Terbaru
+              <span class="cmnt-count-badge" id="comment-count">0</span>
+            </div>
+            <div id="comments-list" class="cmnt-list"></div>
+            <div class="cmnt-empty" id="cmnt-empty">
+              <i class="fas fa-comment-slash"></i>
+              <p>Belum ada komentar. Jadilah yang pertama!</p>
+            </div>
+          </div>
+
+          <!-- Form komentar -->
+          <div class="cmnt-form-box">
+            <div class="cmnt-form-title"><i class="fas fa-pen"></i> Tulis Komentar</div>
+            <div class="cmnt-input-group">
+              <div class="cmnt-input-icon"><i class="fas fa-user"></i></div>
+              <input id="comment-name" type="text" placeholder="Nama kamu..." class="cmnt-input"/>
+            </div>
+            <div class="cmnt-input-group">
+              <div class="cmnt-input-icon cmnt-ta-icon"><i class="fas fa-comment-dots"></i></div>
+              <textarea id="comment-msg" placeholder="Tulis pesanmu..." class="cmnt-input cmnt-textarea" rows="4"></textarea>
+            </div>
+            <button id="post-btn" class="cmnt-send-btn">
+              <span class="cmnt-btn-content">
+                <i class="fas fa-paper-plane"></i>
+                <span>Kirim Komentar</span>
+              </span>
+            </button>
+            <div class="cmnt-send-status" id="cmnt-send-status"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 <span class="footer-grad">Padli Saputra</span>. Made with <span style="color:#ef4444;">&#10084;</span> by Padli</p>
+    </footer>
+
+  </div><!-- end #main-content -->
+
+  <!-- ===================== PROJECT DETAIL MODAL ===================== -->
+  <div id="project-detail-modal" class="pd-modal">
+    <div class="pd-modal-box">
+      <div class="pd-modal-header">
+        <div class="pd-header-left">
+          <div class="pd-icon" id="pd-icon"><i class="fas fa-pen-nib"></i></div>
+          <div>
+            <h2 id="pd-title">UI/UX Design Project</h2>
+            <p id="pd-subtitle" class="pd-subtitle">Figma • UI/UX Design</p>
+          </div>
+        </div>
+        <button class="pd-close" id="pd-close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="pd-modal-body">
+        <p id="pd-desc" class="pd-desc"></p>
+        <div class="pd-section-title"><i class="fas fa-th-large"></i> Project Gallery</div>
+        <div class="pd-grid" id="pd-grid"></div>
+        <div class="pd-empty" id="pd-empty" style="display:none;">
+          <i class="fas fa-folder-open"></i>
+          <p>Belum ada project yang ditambahkan.</p>
+          <small>Kamu bisa menambahkan project melalui tombol di bawah.</small>
+        </div>
+        <button class="pd-add-btn" id="pd-add-btn">
+          <i class="fas fa-plus"></i> Tambah Project ke Kategori Ini
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ADD PROJECT TO CATEGORY MODAL ===================== -->
+  <div id="pd-add-modal" class="pd-modal">
+    <div class="pd-modal-box pd-small-box">
+      <div class="pd-modal-header">
+        <h2><i class="fas fa-plus-circle"></i> Tambah Project</h2>
+        <button class="pd-close" id="pd-add-close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="pd-modal-body">
+        <div class="pd-form-group">
+          <label>Judul Project</label>
+          <input type="text" id="pd-new-title" placeholder="Contoh: Landing Page Toko Online" class="pd-input"/>
+        </div>
+        <div class="pd-form-group">
+          <label>Deskripsi Singkat</label>
+          <textarea id="pd-new-desc" placeholder="Ceritakan project ini..." class="pd-input pd-textarea" rows="3"></textarea>
+        </div>
+        <div class="pd-form-group">
+          <label>Link Project / Preview (opsional)</label>
+          <input type="text" id="pd-new-link" placeholder="https://..." class="pd-input"/>
+        </div>
+        <div class="pd-form-group">
+          <label>Upload Gambar Thumbnail (opsional)</label>
+          <div class="pd-upload-area" id="pd-upload-area">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Klik untuk upload file</p>
+            <small>Semua format didukung (gambar, PDF, video, dll)</small>
+          </div>
+          <input type="file" id="pd-img-input" accept="*/*" style="display:none;"/>
+          <div id="pd-img-preview" style="display:none; margin-top:10px;">
+            <img id="pd-preview-img" style="width:100%; border-radius:10px; max-height:160px; object-fit:cover;"/>
+            <button id="pd-remove-img" class="pd-remove-btn"><i class="fas fa-trash"></i> Hapus Gambar</button>
+          </div>
+        </div>
+        <button class="pd-save-btn" id="pd-save-btn"><i class="fas fa-save"></i> Simpan Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== EXPERIENCE MODAL ===================== -->
+  <div id="exp-modal" class="pd-modal">
+    <div class="pd-modal-box pd-small-box" style="max-width:620px;">
+      <div class="pd-modal-header">
+        <div class="pd-header-left">
+          <div class="pd-icon"><i class="fas fa-briefcase"></i></div>
+          <div>
+            <h2>Pengalaman Kerja</h2>
+            <p class="pd-subtitle">Kelola riwayat pengalaman kamu</p>
+          </div>
+        </div>
+        <button class="pd-close" id="exp-modal-close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="pd-modal-body">
+        <div id="exp-list" class="exp-list"></div>
+        <div class="exp-empty" id="exp-empty">
+          <i class="fas fa-briefcase"></i>
+          <p>Belum ada pengalaman. Tambahkan di bawah!</p>
+        </div>
+        <div class="exp-divider">+ Tambah Pengalaman Baru</div>
+        <div class="pd-form-group">
+          <label>Posisi / Jabatan</label>
+          <input type="text" id="exp-position" placeholder="Contoh: UI/UX Designer" class="pd-input"/>
+        </div>
+        <div class="pd-form-group">
+          <label>Perusahaan / Tempat</label>
+          <input type="text" id="exp-company" placeholder="Contoh: PT. Kreatif Digital" class="pd-input"/>
+        </div>
+        <div class="exp-row">
+          <div class="pd-form-group" style="flex:1;">
+            <label>Tahun Mulai</label>
+            <input type="number" id="exp-start" placeholder="2022" class="pd-input" min="2000" max="2099"/>
+          </div>
+          <div class="pd-form-group" style="flex:1;">
+            <label>Tahun Selesai</label>
+            <input type="number" id="exp-end" placeholder="2024 (kosong = sekarang)" class="pd-input" min="2000" max="2099"/>
+          </div>
+        </div>
+        <div class="pd-form-group">
+          <label>Deskripsi Singkat</label>
+          <textarea id="exp-desc" placeholder="Ceritakan peran dan tanggung jawab kamu..." class="pd-input pd-textarea" rows="3"></textarea>
+        </div>
+        <button class="pd-save-btn" id="exp-save-btn"><i class="fas fa-plus"></i> Tambah Pengalaman</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
